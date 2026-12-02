@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.16 (16.2) — ESP32 Agent Massimo App Store draft — 2026-12-02
+
+- The App Store Connect draft uses this build’s app icon. Built with the iOS 27.2 release SDK and the standard configuration for setting up a model provider.
+
 ## 1.0.16 (16) — 2026-11-15
 
 - Rebuild for iOS 27.3 using Xcode 27.3 beta; retain existing features and minimum OS support.
