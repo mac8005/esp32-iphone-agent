@@ -2,6 +2,7 @@
 Updated: 2026-12-11
 
 ## In flight
+- [1.0.17 (17)](../.testflight/releases/1.0.17-17.json) is in Personal Testing. Existing OpenAI selections migrate on launch. Physical operation still needs a device check.
 - SDK 27.3 rebuild released: 1.0.16 (16), exact VALID / IN_BETA_TESTING, existing audience and notes independently verified. Physical checks remain. [Evidence](2026-11-15-latest-sdk.md).
 - ESP32 firmware updated on MBA; upload checksum, USB health and encrypted credential retention verified.
 - ESP32 Agent 1.0.15 (15) IN_BETA_TESTING + firmware flashed 2026-10-23 (constant-speed straight moves via src/motion/stroke.c, new `path` stroke command; hash verified, NVS config + sealed key kept). App: check tap before every run (recalibrates on >1.5% miss), drags as one `path`, aim only after a miss, return-to-app via Home + OCR Search field + result (frames saved to Documents/return/). Receipt .testflight/releases/1.0.15-15.json. Phone behaviour UNVERIFIED.
@@ -42,6 +43,7 @@ Updated: 2026-12-11
 - USB CDC input buffer is 256 bytes; provisioning script sends 64-byte chunks. Never log decrypted keys.
 
 ## Log
+- 2026-12-11: Released 1.0.17 (17) on Xcode 27C47, SDK 27.3. VALID, IN_BETA_TESTING, Personal Testing and exact EN/zh-Hans notes verified. Sol 6.2 and Astra 6.3 passed live vision checks.
 - 2026-12-11: Prepared private 1.0.17 (17) with the 6.2 Sol preset, saved OpenAI model migration, and en-US/zh-Hans notes.
 - 2026-12-02: Selected ESP32 Agent Massimo 1.0.16 (16.2) for the App Store Connect draft icon. Verified the build linkage and Prepare for Submission state.
 - 2026-11-15: Applied the newest-SDK guard to the remaining iOS validation workflow; older hosted images stop before compiling.
@@ -55,4 +57,3 @@ Updated: 2026-12-11
 - 2026-10-23: Released 1.0.9 (9) return-to-app (558f758), build 2906badf-3e4e-43cb-9697-8773f8d3cd94, notes verified. Decisions API latency probe done.
 - 2026-10-23: logs 4: Wi-Fi video works; missed taps from failed auto-calibration (residual gate) -> manual fallback. Fixed (e6114a2), 91/91 tests, released 1.0.8 (8) build d3eb5b75-86d5-4e05-acc2-3699495f96e9, notes verified.
 - 2026-10-23: Wi-Fi video server on 7100 stole the AirPlay mirror port (mirroring active, no video). Moved to 7200 (5977709), reflashed + verified on MBA; app unchanged.
-- 2026-10-23: Wi-Fi video path (0c6ff51): firmware TCP server + app VideoSocket, 90/90 tests. Released 1.0.7 (7), build 5716d9fa-cba3-4420-a6d3-8ffe096eea2d, notes verified. Firmware flashed and verified on MBA.

@@ -1,0 +1,17 @@
+{
+  "appId": "6823679885",
+  "version": "1.0.17",
+  "build": "17",
+  "buildId": "a3a9d3b9-59e7-446d-8bb3-5c709d11eeb3",
+  "group": "Personal Testing",
+  "testerState": "INSTALLED",
+  "notes": {
+    "en-US": "Screen understanding now defaults to GPT-6.2 Sol. Check the model settings after updating, including separate planner and actor selections. Saved OpenAI 6.2 Astra selections move to 6.3 Astra. Pair the board and try a short task to check screen recognition and tap accuracy.",
+    "zh-Hans": "\u5c4f\u5e55\u8bc6\u522b\u73b0\u9ed8\u8ba4\u4f7f\u7528 GPT-6.2 Sol\u3002\u66f4\u65b0\u540e\u8bf7\u68c0\u67e5\u6a21\u578b\u8bbe\u7f6e\uff0c\u5305\u62ec\u89c4\u5212\u548c\u6267\u884c\u6a21\u578b\u7684\u5355\u72ec\u9009\u9879\u3002\u5df2\u4fdd\u5b58\u7684 OpenAI 6.2 Astra \u5c06\u5347\u7ea7\u81f3 6.3 Astra\u3002\u8bf7\u914d\u5bf9\u5f00\u53d1\u677f\u5e76\u6267\u884c\u4e00\u4e2a\u7b80\u77ed\u4efb\u52a1\uff0c\u68c0\u67e5\u5c4f\u5e55\u8bc6\u522b\u548c\u70b9\u51fb\u7cbe\u5ea6\u3002"
+  },
+  "betaState": {
+    "autoNotifyEnabled": true,
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "NOT_APPLICABLE"
+  }
+}
