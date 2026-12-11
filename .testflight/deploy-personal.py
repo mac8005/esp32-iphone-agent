@@ -68,7 +68,7 @@ if not args.finalize_only:
         assert info['CFBundleVersion'] == args.build and info['CFBundleShortVersionString'] == args.version
         assert info.get('IAPresetKey','') == ''
         assert info['IAPresetBaseURL'] == 'https://api.openai.com/v1'
-        assert info['IAPresetModel'] == 'gpt-6.1-sol'
+        assert info['IAPresetModel'] == 'gpt-6.2-sol'
         assert len(base64.b64decode(info['IAPresetWrappingKey'])) == 32
         subprocess.run(['codesign','--verify','--deep','--strict',str(app)],check=True)
         options = {'method':'app-store-connect','destination':'export','signingStyle':'manual','teamID':os.environ['APPLE_TEAM_ID'],'signingCertificate':signing['sha1'],'provisioningProfiles':{p['bundle']:p['uuid'] for p in profiles},'testFlightInternalTestingOnly':True,'manageAppVersionAndBuildNumber':False,'uploadSymbols':True}

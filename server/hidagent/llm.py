@@ -34,6 +34,12 @@ class LLM:
             content.insert(0, {"type": "image_url", "image_url": {"url": url}})
         body = {"model": self.model, "temperature": temperature, **self.extra,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}]}
+        if self._http.base_url.host == "api.openai.com" and self.model.startswith("gpt-6"):
+            body.pop("temperature", None)
+            body.setdefault("reasoning_effort", "low")
+            if self._auto:
+                self.token_param = "max_completion_tokens"
+            max_tokens += 1024
         r = await self._http.post("/chat/completions", json={self.token_param: max_tokens, **body})
         if r.status_code == 400 and self._auto and "max_completion_tokens" in r.text:
             self.token_param, self._auto = "max_completion_tokens", False

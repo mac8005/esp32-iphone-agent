@@ -69,6 +69,19 @@ import UIKit
         acceptedDisclaimer = defaults.bool(forKey: "acceptedDisclaimer")
         provider = defaults.string(forKey: "modelProvider").flatMap(ModelProvider.init(rawValue:))
             ?? ModelProvider.infer(baseURL: baseURL, model: model)
+        if URL(string: baseURL)?.host == "api.openai.com" {
+            func upgraded(_ id: String) -> String {
+                switch id {
+                case "gpt-6.2-astra": return "gpt-6.3-astra"
+                case "gpt-6.1-sol", "gpt-6-sol": return "gpt-6.2-sol"
+                default: return id
+                }
+            }
+            model = upgraded(model)
+            autoModel = upgraded(autoModel)
+            plannerModel = upgraded(plannerModel)
+            actorModel = upgraded(actorModel)
+        }
         DebugLog.redact([apiKey])  // never in debug.log
     }
 

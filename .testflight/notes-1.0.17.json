@@ -1,0 +1,4 @@
+{
+  "en-US": "Screen understanding now defaults to GPT-6.2 Sol. Check the model settings after updating, including separate planner and actor selections. Saved OpenAI 6.2 Astra selections move to 6.3 Astra. Pair the board and try a short task to check screen recognition and tap accuracy.",
+  "zh-Hans": "屏幕识别现默认使用 GPT-6.2 Sol。更新后请检查模型设置，包括规划和执行模型的单独选项。已保存的 OpenAI 6.2 Astra 将升级至 6.3 Astra。请配对开发板并执行一个简短任务，检查屏幕识别和点击精度。"
+}

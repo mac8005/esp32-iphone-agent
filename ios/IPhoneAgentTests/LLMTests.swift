@@ -36,6 +36,23 @@ final class StubProtocol: URLProtocol {
 
 /// Port of server/tests/test_llm.py, plus streaming.
 @MainActor final class LLMTests: XCTestCase {
+    func testUpgradeSavedOpenAIModelsOnlyOnOpenAI() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set("https://api.openai.com/v1", forKey: "baseURL")
+        defaults.set("gpt-6.1-sol", forKey: "model")
+        defaults.set("gpt-6.2-astra", forKey: "plannerModel")
+        defaults.set("gpt-6-luna", forKey: "actorModel")
+        let settings = Settings(defaults: defaults, info: nil)
+        XCTAssertEqual(settings.model, "gpt-6.2-sol")
+        XCTAssertEqual(settings.plannerModel, "gpt-6.3-astra")
+        XCTAssertEqual(settings.actorModel, "gpt-6-luna")
+        defaults.set("http://localhost:8000/v1", forKey: "baseURL")
+        defaults.set("gpt-6.1-sol", forKey: "model")
+        XCTAssertEqual(Settings(defaults: defaults, info: nil).model, "gpt-6.1-sol")
+    }
+
     func testProviderInferenceAndCustomEndpoints() {
         XCTAssertEqual(ModelProvider.infer(baseURL: "https://openrouter.ai/api/v1/", model: "openrouter/free"), .openRouter)
         XCTAssertEqual(ModelProvider.infer(baseURL: "https://api.openai.com/v1", model: "custom"), .openAI)
@@ -140,7 +157,7 @@ final class StubProtocol: URLProtocol {
     func testOpenAIReasoningUsesSupportedParametersAndReasoningBudget() async throws {
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [StubProtocol.self]
-        let llm = LLMClient(baseURL: "https://api.openai.com/v1", model: "gpt-6.1-sol",
+        let llm = LLMClient(baseURL: "https://api.openai.com/v1", model: "gpt-6.2-sol",
                             session: URLSession(configuration: config))
         fakeServer(wants: "max_completion_tokens")
         _ = try await llm.chat(system: "sys", text: "pointer", maxTokens: 200, temperature: 0)

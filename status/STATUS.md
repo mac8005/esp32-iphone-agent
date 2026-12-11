@@ -1,5 +1,5 @@
 # Status
-Updated: 2026-12-02
+Updated: 2026-12-11
 
 ## In flight
 - SDK 27.3 rebuild released: 1.0.16 (16), exact VALID / IN_BETA_TESTING, existing audience and notes independently verified. Physical checks remain. [Evidence](2026-11-15-latest-sdk.md).
@@ -42,6 +42,7 @@ Updated: 2026-12-02
 - USB CDC input buffer is 256 bytes; provisioning script sends 64-byte chunks. Never log decrypted keys.
 
 ## Log
+- 2026-12-11: Prepared private 1.0.17 (17) with the 6.2 Sol preset, saved OpenAI model migration, and en-US/zh-Hans notes.
 - 2026-12-02: Selected ESP32 Agent Massimo 1.0.16 (16.2) for the App Store Connect draft icon. Verified the build linkage and Prepare for Submission state.
 - 2026-11-15: Applied the newest-SDK guard to the remaining iOS validation workflow; older hosted images stop before compiling.
 - 2026-11-15: Released SDK 27.3 rebuild 1.0.16 (16); exact TestFlight group and localized notes independently verified; signing cleanup passed.
@@ -55,5 +56,3 @@ Updated: 2026-12-02
 - 2026-10-23: logs 4: Wi-Fi video works; missed taps from failed auto-calibration (residual gate) -> manual fallback. Fixed (e6114a2), 91/91 tests, released 1.0.8 (8) build d3eb5b75-86d5-4e05-acc2-3699495f96e9, notes verified.
 - 2026-10-23: Wi-Fi video server on 7100 stole the AirPlay mirror port (mirroring active, no video). Moved to 7200 (5977709), reflashed + verified on MBA; app unchanged.
 - 2026-10-23: Wi-Fi video path (0c6ff51): firmware TCP server + app VideoSocket, 90/90 tests. Released 1.0.7 (7), build 5716d9fa-cba3-4420-a6d3-8ffe096eea2d, notes verified. Firmware flashed and verified on MBA.
-- 2026-10-23: Phone log analysis: calibration check skew = edge-clamped probe tap kept in pointer correction (x 113 vs 90 units); video failures = BLE backlog after AirPlay bursts outlasting the 15 s wait. Fixed both (0db4434), 89/89 tests, new tests fail on old code. Released 1.0.6 (6), build aadbaff0-37e3-45b0-94c2-193b38e336e4, notes verified.
-- 2026-10-23: Ported upstream 6dec6a6 (MetricKit launch crash) and 133ead5 (flash port). 87/87 tests pass. Released 1.0.5 (5), build 3caf4c63-bff6-45ab-99d5-5329e5b154e3, IN_BETA_TESTING; notes verified. Other upstream commits (docs, NOTICE, fastlane) not taken.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.17 (17) — 2026-12-11
+
+- Personal builds use GPT-6.2 Sol for screen understanding. Saved OpenAI Sol 6 and 6.1 selections move to 6.2 Sol, and 6.2 Astra moves to 6.3 Astra, including separate planner and actor choices.
+
 ## 1.0.16 (16.2) — ESP32 Agent Massimo App Store draft — 2026-12-02
 
 - The App Store Connect draft uses this build’s app icon. Built with the iOS 27.2 release SDK and the standard configuration for setting up a model provider.
